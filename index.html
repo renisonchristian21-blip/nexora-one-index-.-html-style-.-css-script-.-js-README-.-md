@@ -1,0 +1,107 @@
+ 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXORA ONE</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080b12;color:#fff;font-family:Arial,sans-serif;padding:25px}
+.app{max-width:480px;margin:auto}
+header{text-align:center;padding:30px 0}
+.logo{font-size:34px;font-weight:bold;letter-spacing:4px}
+.logo span{color:#55aaff}
+.tag{color:#8994a7;font-size:11px;letter-spacing:3px;margin-top:8px}
+.status{text-align:center;color:#5baaff;margin:20px}
+.orb{width:155px;height:155px;margin:30px auto;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#2868a5,#101b35 65%,#080b12);box-shadow:0 0 45px #167bdf66;border:1px solid #4da6ff}
+.orb span{font-size:48px;color:#9bd2ff}
+h2{text-align:center}
+.sub{text-align:center;color:#8994a7;font-size:13px}
+.chat{height:230px;overflow:auto;background:#101521;border:1px solid #263247;border-radius:15px;padding:15px;margin-top:25px}
+.msg{padding:12px;margin:8px 0;border-radius:10px;background:#1b2638;font-size:14px;line-height:1.5}
+.user{background:#173d61;text-align:right}
+.controls{display:flex;gap:8px;margin-top:15px}
+input{flex:1;min-width:0;background:#111a29;color:white;border:1px solid #34445c;border-radius:10px;padding:13px}
+button{background:#167bd1;color:white;border:0;border-radius:10px;padding:13px;font-weight:bold}
+.mic{width:100%;margin-top:12px;background:#263b55}
+footer{text-align:center;color:#66758a;font-size:11px;margin-top:25px}
+</style>
+</head>
+<body>
+<main class="app">
+<header>
+<div class="logo">NEXORA<span> ONE</span></div>
+<div class="tag">INTELLIGENCE REDEFINED</div>
+</header>
+<div class="status" id="status">● SYSTEM ONLINE</div>
+<div class="orb"><span>✧</span></div>
+<h2>Your AI Assistant</h2>
+<p class="sub">A smarter way to interact with technology.</p>
+<div class="chat" id="chat">
+<div class="msg">NEXORA: Hello! Welcome to NEXORA ONE. How can I help you?</div>
+</div>
+<div class="controls">
+<input id="input" placeholder="Ask NEXORA something...">
+<button onclick="send()">SEND</button>
+</div>
+<button class="mic" onclick="listen()">🎙 TALK TO NEXORA</button>
+<footer>NEXORA TECHNOLOGIES · PROTOTYPE 1.0</footer>
+</main>
+<script>
+const chat=document.getElementById("chat");
+const input=document.getElementById("input");
+
+function addMessage(message,user){
+const div=document.createElement("div");
+div.className="msg"+(user?" user":"");
+div.textContent=(user?"YOU: ":"NEXORA: ")+message;
+chat.appendChild(div);
+chat.scrollTop=chat.scrollHeight;
+}
+
+function answer(q){
+q=q.toLowerCase();
+if(q.includes("hello")||q.includes("hi"))return "Hello! Welcome to NEXORA ONE.";
+if(q.includes("your name"))return "I am NEXORA ONE, your personal assistant.";
+if(q.includes("time"))return "The time is "+new Date().toLocaleTimeString();
+if(q.includes("date"))return "Today is "+new Date().toLocaleDateString();
+if(q.includes("help"))return "Ask me for the date, time or my name.";
+return "I am a demo assistant. More AI features are coming soon!";
+}
+
+function speak(message){
+if("speechSynthesis" in window){
+let voice=new SpeechSynthesisUtterance(message);
+speechSynthesis.cancel();
+speechSynthesis.speak(voice);
+}
+}
+
+function send(){
+let q=input.value.trim();
+if(!q)return;
+addMessage(q,true);
+input.value="";
+let a=answer(q);
+addMessage(a,false);
+speak(a);
+}
+
+function listen(){
+let SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SR){
+document.getElementById("status").textContent="Voice input unavailable. Please type.";
+return;
+}
+let r=new SR();
+r.lang="en-IN";
+r.onresult=e=>{
+input.value=e.results[0][0].transcript;
+send();
+};
+r.start();
+}
+</script>
+</body>
+</html>
