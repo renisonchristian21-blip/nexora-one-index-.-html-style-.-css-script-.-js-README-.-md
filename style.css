@@ -1,0 +1,134 @@
+ 
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #080b12;
+  color: #ffffff;
+  font-family: Arial, sans-serif;
+  padding: 25px;
+}
+
+.app {
+  max-width: 480px;
+  margin: auto;
+}
+
+header {
+  text-align: center;
+  padding: 30px 0;
+}
+
+.logo {
+  font-size: 34px;
+  font-weight: bold;
+  letter-spacing: 4px;
+}
+
+.logo span {
+  color: #55aaff;
+}
+
+.tag {
+  color: #8994a7;
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin-top: 8px;
+}
+
+.status {
+  text-align: center;
+  color: #5baaff;
+  margin: 20px;
+}
+
+.orb {
+  width: 155px;
+  height: 155px;
+  margin: 30px auto;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle, #2868a5, #101b35 65%, #080b12);
+  box-shadow: 0 0 45px #167bdf66;
+  border: 1px solid #4da6ff;
+}
+
+.orb span {
+  font-size: 48px;
+  color: #9bd2ff;
+}
+
+h2 {
+  text-align: center;
+}
+
+.sub {
+  text-align: center;
+  color: #8994a7;
+  font-size: 13px;
+}
+
+.chat {
+  height: 230px;
+  overflow: auto;
+  background: #101521;
+  border: 1px solid #263247;
+  border-radius: 15px;
+  padding: 15px;
+  margin-top: 25px;
+}
+
+.msg {
+  padding: 12px;
+  margin: 8px 0;
+  border-radius: 10px;
+  background: #1b2638;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.user {
+  background: #173d61;
+  text-align: right;
+}
+
+.controls {
+  display: flex;
+  gap: 8px;
+  margin-top: 15px;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  background: #111a29;
+  color: white;
+  border: 1px solid #34445c;
+  border-radius: 10px;
+  padding: 13px;
+}
+
+button {
+  background: #167bd1;
+  color: white;
+  border: 0;
+  border-radius: 10px;
+  padding: 13px;
+  font-weight: bold;
+}
+
+.mic {
+  width: 100%;
+  margin-top: 12px;
+  background: #263b55;
+}
+
+footer {
+  text-align: center;
+  color: #66758a;
+  font-size: 11px;
+  margin-top: 25px;
+}
