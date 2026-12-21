@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXORA ONE</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #080b12;
+  color: #e8edf7;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+.app {
+  width: 100%;
+  max-width: 500px;
+  text-align: center;
+}
+h1 { letter-spacing: 5px; }
+.blue { color: #38aaff; }
+#chat {
+  height: 350px;
+  overflow-y: auto;
+  text-align: left;
+  background: #111827;
+  border: 1px solid #26364d;
+  border-radius: 16px;
+  padding: 15px;
+  margin: 25px 0 15px;
+}
+input {
+  width: 72%;
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid #52647c;
+  background: #151d2b;
+  color: white;
+}
+button {
+  padding: 14px;
+  border: 0;
+  border-radius: 10px;
+  background: #1689ed;
+  color: white;
+  font-weight: bold;
+}
+#status { color: #48b9ff; font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>NEXORA <span class="blue">ONE</span></h1>
+  <p>Your personal AI assistant</p>
+  <p id="status">NEXORA ONLINE</p>
+  <div id="chat">
+    <p><b>NEXORA:</b> Welcome to NEXORA ONE. How can I help you?</p>
+  </div>
+  <input id="input" placeholder="Ask NEXORA anything...">
+  <button onclick="send()">Send</button>
+  <p><small>INTELLIGENCE REDEFINED</small></p>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
+
